@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bloodless Ball - a One-Shot Adventure</title>
+<style>
+  html { scrollbar-color: #555 #111; }
+  body {
+    margin: 0;
+    padding: 18px 10px 40px;
+    background: #3a0510 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200' viewBox='0 0 1600 1200' preserveAspectRatio='xMidYMid slice'%3E %3Cfilter id='v' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.0022 0.0034' numOctaves='2' seed='11' result='n'/%3E %3CfeGaussianBlur in='n' stdDeviation='4' result='nb'/%3E %3CfeDiffuseLighting in='nb' surfaceScale='140' diffuseConstant='1' lighting-color='%23d8344c' result='lit'%3E %3CfeDistantLight azimuth='235' elevation='34'/%3E %3C/feDiffuseLighting%3E %3CfeGaussianBlur in='lit' stdDeviation='9' result='smooth'/%3E %3CfeComponentTransfer in='smooth'%3E %3CfeFuncR type='gamma' amplitude='1.05' exponent='2.1' offset='0.04'/%3E %3CfeFuncG type='gamma' amplitude='1' exponent='2.4' offset='0'/%3E %3CfeFuncB type='gamma' amplitude='1' exponent='2.3' offset='0.01'/%3E %3C/feComponentTransfer%3E %3C/filter%3E %3Crect width='1600' height='1200' fill='%233a0510'/%3E %3Crect width='1600' height='1200' filter='url(%23v)'/%3E %3C/svg%3E") center / cover no-repeat fixed;
+    color: #efce8c;
+    font-family: "Times New Roman", Times, serif;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  a { color: #e03030; }
+  a:hover { color: #ff7060; }
+
+  .page {
+    max-width: 650px;
+    margin: 0 auto;
+    background: #000;
+    border: 3px double #c9a24a;
+    outline: 1px solid #5a3b10;
+    box-shadow: 0 0 0 4px #000, 0 0 0 5px #8a6a2a, 0 0 24px rgba(0,0,0,.8);
+    padding: 34px 28px 40px;
+  }
+
+  /* ---------- title with torches ---------- */
+  .title {
+    display: flex; align-items: center; justify-content: center; gap: 22px;
+    margin: 10px 0 38px;
+  }
+  .title h1 {
+    margin: 0; text-align: center;
+    color: #b0101a;
+    font-size: 26px; line-height: 1.25; font-weight: bold;
+    text-shadow: 1px 1px 0 #2a0000;
+  }
+  .torch { width: 46px; height: 98px; flex: none; }
+
+  p { margin: 0 0 4px; }
+  .intro { margin-bottom: 30px; }
+  .center { text-align: center; }
+
+  /* name colors, like the original's highlighted people */
+  .n1 { color: #ff70ff; }
+  .n2 { color: #b070ff; }
+  .n3 { color: #5c8cff; }
+  .n4 { color: #60e0e0; }
+  .n5 { color: #5c8cff; }
+  .n6 { color: #ff70ff; }
+  .n7 { color: #a060e0; }
+  a.n1, a.n2, a.n3, a.n4, a.n5, a.n6, a.n7 { text-decoration: none; }
+  a.n1:hover, a.n2:hover, a.n3:hover, a.n4:hover, a.n5:hover, a.n6:hover, a.n7:hover { text-decoration: underline; }
+
+  h2 {
+    font-size: 15px; margin: 0 0 12px; font-weight: bold;
+  }
+  h2.lead { text-align: center; margin-bottom: 14px; }
+  ol { margin: 0 0 8px; padding-left: 52px; }
+  ol li { margin-bottom: 1px; }
+
+  section { margin: 48px 0 0; }
+
+  /* ---------- photo strip ---------- */
+  .hint { text-align: center; font-size: 13px; margin: 40px 0 12px; }
+  .strip {
+    display: flex; justify-content: center; gap: 4px; flex-wrap: wrap;
+    border: 1px solid #c9a24a; padding: 4px; margin: 0 -6px;
+  }
+  .strip figure {
+    margin: 0; width: 94px; height: 74px; position: relative; cursor: zoom-in;
+    border: 2px solid #c9a24a; overflow: hidden;
+  }
+  .strip figure:hover { border-color: #fff2c0; }
+  .strip figure .ph { width: 100%; height: 100%; }
+  .strip figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,.82); color: #efce8c; font-size: 10px; line-height: 1.15;
+    padding: 2px 3px; opacity: 0;
+  }
+  .strip figure:hover figcaption { opacity: 1; }
+
+  /* placeholder "old photos" */
+  .ph { position: relative; filter: sepia(.75) contrast(1.05); }
+  .ph::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 18px rgba(0,0,0,.7); }
+  .ph svg { width: 100%; height: 100%; display: block; }
+
+  .portrait { float: right; width: 86px; height: 104px; margin: 0 0 8px 14px; border: 2px solid #c9a24a; }
+
+  /* ---------- lightbox ---------- */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(0,0,0,.88);
+    display: none; align-items: center; justify-content: center; flex-direction: column;
+    z-index: 10; cursor: zoom-out; padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox .frame { width: min(480px, 90vw); aspect-ratio: 94/74; border: 3px double #c9a24a; }
+  .lightbox .frame .ph { width: 100%; height: 100%; }
+  .lightbox p { margin-top: 12px; text-align: center; max-width: 480px; }
+
+  .obs { margin-top: 56px; clear: both; }
+  .footer { text-align: center; margin-top: 40px; }
+  .footer svg { width: 60px; height: 60px; }
+  .footer small { display: block; margin-top: 6px; color: #a08850; font-weight: normal; font-size: 12px; }
+
+  @media (max-width: 520px) {
+    .page { padding: 24px 14px 30px; }
+    .title { gap: 10px; }
+    .title h1 { font-size: 21px; }
+    .torch { width: 34px; height: 72px; }
+    ol { padding-left: 32px; }
+  }
+
+  /* ---------- story text ---------- */
+  .scene { max-width: 540px; margin: 0 auto; padding-bottom: 20px; }
+  .scene p { font-size: 17px; line-height: 1.5; margin: 0 0 16px; font-weight: normal; }
+
+  /* ---------- torch flicker (the only animation) ---------- */
+  .flame { transform-origin: 23px 34px; animation: flicker .35s infinite alternate; }
+  .flame.inner { animation-duration: .23s; }
+  .torch.r .flame { animation-delay: -.17s; }
+  @keyframes flicker {
+    0%   { transform: scale(1, 1) skewX(0deg); }
+    33%  { transform: scale(.94, 1.08) skewX(4deg); }
+    66%  { transform: scale(1.05, .94) skewX(-3deg); }
+    100% { transform: scale(.97, 1.04) skewX(2deg); }
+  }
+
+  /* ---------- the letter ---------- */
+  .letter {
+    max-width: 500px; margin: 26px auto 10px;
+    background: #f1e2b8;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(150,100,40,.25), transparent 30%),
+      radial-gradient(circle at 92% 96%, rgba(150,100,40,.3), transparent 35%),
+      radial-gradient(circle at 85% 10%, rgba(150,100,40,.15), transparent 25%);
+    color: #3a2208;
+    border: 6px ridge #8a6a2a;
+    padding: 30px 38px 26px;
+    font-family: "Times New Roman", Times, serif;
+    font-weight: normal; font-size: 16px; line-height: 1.5;
+  }
+  .letter h3 {
+    margin: 0; text-align: center; color: #8a0a14;
+    font-size: 18px; line-height: 1.35; letter-spacing: .06em; font-weight: bold;
+  }
+  .letter hr { border: 0; border-top: 2px groove #a08040; width: 70%; margin: 14px auto 18px; }
+  .letter p { margin: 0 0 12px; text-align: justify; }
+  .letter .date { text-align: center; font-weight: bold; color: #5a3010; }
+  .letter .await { text-align: center; font-style: italic; margin-top: 18px; }
+  .letter .sign {
+    text-align: right; margin-top: 18px;
+    font-family: "Apple Chancery", "Lucida Calligraphy", "Monotype Corsiva", cursive;
+    font-size: 17px; color: #3a2208;
+  }
+  .letter .seal { display: block; width: 74px; height: 74px; margin: 12px auto 0; }
+
+  .letter .talent { color: #6a1a9a; }
+  .letter .omen { color: #b0101a; }
+</style>
+</head>
+<body>
+
+<!-- reusable artwork -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wood" x1="0" x2="1">
+      <stop offset="0" stop-color="#3a1c08"/><stop offset=".5" stop-color="#8a4a1c"/><stop offset="1" stop-color="#2a1204"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0" stop-color="#4a4038"/><stop offset=".45" stop-color="#d8c8a0"/><stop offset="1" stop-color="#3a3028"/>
+    </linearGradient>
+    <radialGradient id="fireOuter" cx=".5" cy=".85" r=".8">
+      <stop offset="0" stop-color="#ffdc40"/><stop offset=".45" stop-color="#ff7a10"/><stop offset="1" stop-color="#c81a00"/>
+    </radialGradient>
+    <radialGradient id="fireInner" cx=".5" cy=".9" r=".7">
+      <stop offset="0" stop-color="#fffbe0"/><stop offset=".6" stop-color="#ffe060"/><stop offset="1" stop-color="#ffa020"/>
+    </radialGradient>
+    <symbol id="torch" viewBox="0 0 46 98">
+      <!-- handle -->
+      <path d="M17 44 L29 44 L25 94 Q23 97 21 94 Z" fill="url(#wood)"/>
+      <!-- bands -->
+      <rect x="17.5" y="56" width="11" height="3" fill="url(#metal)"/>
+      <rect x="19" y="72" width="8" height="3" fill="url(#metal)"/>
+      <!-- cup -->
+      <path d="M8 30 L38 30 L32 46 L14 46 Z" fill="url(#metal)" stroke="#2a2018" stroke-width=".8"/>
+      <path d="M8 30 L38 30" stroke="#f0e0b0" stroke-width="1.2"/>
+      <circle cx="13" cy="38" r="1.4" fill="#c03020"/><circle cx="23" cy="39" r="1.6" fill="#2050c0"/><circle cx="33" cy="38" r="1.4" fill="#c03020"/>
+      <!-- flames -->
+      <path class="flame" d="M23 2 C27 10 37 14 36 24 C36 29 33 32 23 33 C13 32 10 29 10 24 C10 18 15 16 16 9 C19 14 20 16 21 15 C22 10 21 6 23 2 Z" fill="url(#fireOuter)"/>
+      <path class="flame inner" d="M23 12 C26 17 31 21 30 26 C30 30 27 32 23 32 C19 32 16 30 16 26 C16 22 20 20 23 12 Z" fill="url(#fireInner)"/>
+    </symbol>
+
+    <!-- placeholder photo scenes -->
+    <symbol id="scene-a" viewBox="0 0 94 74"><rect width="94" height="74" fill="#cfc2a4"/><rect y="48" width="94" height="26" fill="#9a8a6a"/><circle cx="47" cy="30" r="9" fill="#6a5a44"/><path d="M33 74 Q35 44 47 42 Q59 44 61 74 Z" fill="#4a3e30"/></symbol>
+    <symbol id="scene-b" viewBox="0 0 94 74"><rect width="94" height="74" fill="#b8b0a0"/><path d="M0 50 L20 28 L36 44 L58 18 L94 52 L94 74 L0 74 Z" fill="#5a5448"/><path d="M58 18 L66 26 L52 26 Z" fill="#e8e2d4"/></symbol>
+    <symbol id="scene-c" viewBox="0 0 94 74"><rect width="94" height="74" fill="#d8ccb0"/><rect x="30" y="20" width="34" height="54" fill="#6a5a46"/><path d="M26 22 L47 6 L68 22 Z" fill="#4a3c2e"/><rect x="43" y="52" width="8" height="22" fill="#2a2018"/><rect x="36" y="32" width="6" height="8" fill="#e8d8a8"/><rect x="52" y="32" width="6" height="8" fill="#e8d8a8"/></symbol>
+    <symbol id="scene-d" viewBox="0 0 94 74"><rect width="94" height="74" fill="#c4b898"/><circle cx="30" cy="30" r="8" fill="#5a4a38"/><path d="M18 74 Q20 46 30 44 Q40 46 42 74 Z" fill="#3e3428"/><circle cx="62" cy="28" r="8" fill="#6a5a46"/><path d="M50 74 Q52 44 62 42 Q72 44 74 74 Z" fill="#4e4234"/></symbol>
+    <symbol id="scene-e" viewBox="0 0 94 74"><rect width="94" height="74" fill="#a8a090"/><rect y="40" width="94" height="34" fill="#6a6250"/><path d="M10 40 Q20 10 30 40 M40 40 Q52 4 64 40 M70 40 Q80 18 90 40" fill="#3a3a2e"/></symbol>
+    <symbol id="scene-f" viewBox="0 0 94 74"><rect width="94" height="74" fill="#d0c6aa"/><ellipse cx="47" cy="60" rx="34" ry="8" fill="#8a7a5c"/><path d="M30 58 L36 26 L58 26 L64 58 Z" fill="#5a4a36"/><ellipse cx="47" cy="26" rx="11" ry="4" fill="#3a2e22"/></symbol>
+    <symbol id="portrait" viewBox="0 0 86 104"><rect width="86" height="104" fill="#d4cab0"/><circle cx="43" cy="40" r="17" fill="#7a6a54"/><path d="M12 104 Q14 64 43 62 Q72 64 74 104 Z" fill="#4a3e30"/></symbol>
+
+    <symbol id="quill" viewBox="0 0 60 60">
+      <path d="M52 4 C34 8 18 22 12 46 L16 46 C22 28 34 16 52 4 Z" fill="#d8d0c0"/>
+      <path d="M52 4 C46 20 32 36 16 46" stroke="#8a8070" stroke-width="1" fill="none"/>
+      <path d="M12 46 L6 58" stroke="#c9a24a" stroke-width="2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <div class="title">
+    <svg class="torch l"><use href="#torch"/></svg>
+    <h1>THE<br>BLOODLESS BALL</h1>
+    <svg class="torch r"><use href="#torch"/></svg>
+  </div>
+
+  <div class="scene">
+    <p>You wake up in the middle of the night in your dormitory room inside <b class="n3">The Candle Conservatory</b>. You <i>vaguely</i> remember having <i class="n7">terrible dreams</i>.</p>
+    <p>On your bedside table you spot a <b class="n4">letter</b>. <i class="n2">&ldquo;Ah yes, that must be the invitation&rdquo;</i>, you tell yourself. As a <b>third year</b>, you&rsquo;ve known that <b class="n1">The Bloodless Ball</b> is drawing nearer.</p>
+    <p><b><i>Opening the letter you see:</i></b></p>
+  </div>
+
+  <div class="letter">
+    <h3>YOU ARE CORDIALLY SUMMONED<br>TO THE BLOODLESS BALL</h3>
+    <hr>
+    <p>On the <b>6th day of the 6th month</b>, every student of <b>The Candle Conservatory</b> and <b>Aiselo&rsquo;s Darkwater Academy</b> shall gather within the walls of <b>Castle Exsanguis</b> for a night of masks, music and revelry.</p>
+    <p>For three hundred and ninety-six years, our two schools have kept a sacred oath. Each sixty-sixth year we gather beneath one roof, and when the night ends with no drop of blood spilled, the ancient spell that keeps an old evil bound beneath these stones is renewed. <i class="omen">So long as the oath holds, He shall remain powerless.</i></p>
+    <p>To honor this oath, <b>no blade, no spell of harm and no quarrel</b> shall pass the castle gates. Every guest shall arrive wearing a <b>jeweled-eye mask</b>, as our founders did at the very first ball, and every rivalry shall be left at the door.</p>
+    <p>Guests may look forward to a grand feast, fine wines, the rare company of students from the rival school, and, as tradition demands, a <b class="talent">talent show</b>.</p>
+    <p class="await">We look forward to your attendance.</p>
+    <p class="sign">&mdash; The Headmasters of the Candle Conservatory<br>and Darkwater Academy</p>
+    <svg class="seal" viewBox="0 0 74 74" aria-hidden="true">
+      <path d="M37 3 C46 5 50 2 57 9 C64 14 70 20 70 30 C73 38 69 46 66 52 C62 62 54 69 44 70 C36 73 28 71 20 67 C11 62 5 54 4 44 C2 35 4 26 10 18 C16 9 26 4 37 3 Z" fill="#8a0a14"/>
+      <circle cx="37" cy="37" r="24" fill="#a3141f" stroke="#5a0008" stroke-width="2"/>
+      <circle cx="37" cy="37" r="19" fill="none" stroke="#6a0010" stroke-width="1"/>
+      <path d="M31 34 L43 34 L43 52 L31 52 Z M31 34 Q31 39 33 40 Q35 39 35 36 L31 36 Z" fill="#5a0008"/>
+      <path d="M39 34 Q40 41 41.5 41 Q43 41 43 37 L43 34 Z" fill="#5a0008"/>
+      <path d="M37 34 L37 30" stroke="#5a0008" stroke-width="1.2"/>
+      <path d="M37 13 C39 18 42 21 42 25 C42 28.5 39.8 30 37 30 C34.2 30 32 28.5 32 25 C32 21 35 18 37 13 Z" fill="#5a0008"/>
+      <path d="M26 52 L48 52 L46 56 L28 56 Z" fill="#5a0008"/>
+      <path d="M22 30 C24 24 28 22 30 21" stroke="#d04050" stroke-width="2" fill="none" opacity=".6"/>
+    </svg>
+  </div>
+
+
+</div>
+
+</body>
+</html>
